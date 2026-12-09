@@ -2,43 +2,106 @@
 
 **Interpretación de políticas DMARC en los bancos nacionales de Guatemala**
 
+Comparación de dos métodos con datos públicos de diciembre de 2026
+
 Universidad del Istmo (UNIS) · Maestría en Ciberseguridad · Seminario de Investigación 1 (G1083) · Unidad 4
 
-Versión de trabajo del manuscrito fechado el 14 de diciembre de 2026.
+Fecha de entrega del manuscrito — 14 de diciembre de 2026. Corte del estudio — 4 de diciembre de 2026.
 
-## Planteamiento
+## 1. Planteamiento y justificación
 
-DMARC permite publicar en el DNS la política solicitada para los mensajes que fallan la validación. En la literatura revisada quedaba pendiente comparar la lectura limitada a la etiqueta `p` y un validador basado en el RFC 9989 en la banca nacional de Guatemala. La interpretación puede cambiar cuando hay modo de prueba o más de un TXT candidato. Comparar los métodos permite documentar la regla que explica cada diferencia. [RFC 9989, secciones 4.7 y 4.10](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.7)
+DMARC permite a los titulares de dominios publicar en el DNS el tratamiento que solicitan para los mensajes que fallan la validación. Para interpretar la política directa se debe considerar si existe un registro utilizable y si está activo el modo de prueba. Una lectura centrada en la etiqueta `p` puede asignar una categoría distinta cuando esas condiciones afectan la decisión. Documentar la regla aplicada permite revisar el diagnóstico de una política de correo bancario y repetir la comparación con las mismas entradas. [RFC 9989, secciones 4.5 a 4.10](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.5)
 
-## Pregunta de investigación
+Entre los antecedentes, Hureau et al. (2024) documentaron dificultades de interpretación de registros y diferencias en herramientas. Länge et al. (2026) desarrollaron una matriz de configuración para evaluar políticas DMARC. El estudio delimita una comparación local entre la lectura de `p` y un validador que aplica las reglas pertinentes del RFC 9989, con los mismos datos de la banca nacional guatemalteca. [Hureau et al. (2024)](https://korlabs.io/documents/2/pam2024-spoofed-emails.pdf) · [Länge et al. (2026)](https://madweb.work/papers/2026/madweb26-paper31.pdf)
+
+## 2. Pregunta de investigación
 
 ¿Qué porcentaje de concordancia con el resultado de la revisión manual obtiene cada método al interpretar los registros DMARC públicos de los dominios principales de los bancos nacionales de Guatemala en el corte del 4 de diciembre de 2026?
 
-## Objetivo general
+## 3. Objetivos
+
+**Objetivo general**
 
 Comparar los porcentajes de concordancia que obtienen el validador basado en el RFC 9989 y la lectura limitada a la etiqueta p frente al resultado de la revisión manual de los registros DMARC públicos de los 15 dominios bancarios del corte del 4 de diciembre de 2026.
 
-## Objetivos específicos
+**Objetivos específicos**
 
 1. Caracterizar los registros DMARC y los estados de respuesta del DNS público de los 15 dominios principales de los bancos nacionales de Guatemala consultados el 4 de diciembre de 2026.
 2. Determinar el resultado de la revisión manual de cada dominio del corte y de cada caso controlado mediante la aplicación de las reglas pertinentes del RFC 9989.
 3. Calcular el porcentaje de concordancia de cada método con el resultado de la revisión manual en los 15 dominios del corte bancario y en los 12 casos controlados.
 4. Explicar las discrepancias de cada método con el resultado de la revisión manual a partir de las etiquetas del registro, la respuesta del DNS y la regla aplicable del RFC 9989.
 
-## Diseño y variables
+## 4. Diseño, población y alcance
 
-Estudio cuantitativo aplicado, descriptivo y comparativo. Se usó un diseño transversal para el corte del 4 de diciembre de 2026 y una comparación pareada, aplicando los dos métodos a las mismas respuestas DNS. La unidad de análisis del corte fue un dominio principal por cada uno de los 15 bancos del directorio. Se añadieron 12 casos controlados con entradas sintéticas para examinar reglas concretas.
+Estudio aplicado, cuantitativo, descriptivo y comparativo. El corte transversal se delimitó al 4 de diciembre de 2026. La comparación fue pareada porque los dos métodos recibieron las mismas entradas. El marco fue el directorio de bancos nacionales del Banco de Guatemala. Se incluyó un dominio principal por cada una de las 15 entidades que figuraban en el directorio al momento del corte. [Banco de Guatemala, Bancos nacionales](https://www.banguat.gob.gt/page/bancos-nacionales)
 
-| Variable | Indicador | Escala |
+La unidad de análisis del corte bancario fue el dominio principal. Los 12 casos controlados constituyeron un conjunto complementario de entradas sintéticas. Cubren políticas declaradas, modo de prueba, registros candidatos múltiples, versión fuera de posición, un TXT ajeno a DMARC, `pct` histórica, respuesta sin TXT y fallo temporal del resolutor. Las dos colecciones se resumen con sus respectivos denominadores.
+
+## 5. Operacionalización de las variables
+
+| Variable | Cómo se mide | Escala |
 |---|---|---|
-| Independiente. Método de interpretación de los registros DMARC | Validador basado en el RFC 9989 o lectura limitada a `p`. | Nominal |
-| Dependiente. Porcentaje de concordancia con el resultado de la revisión manual | Número de coincidencias dividido entre el total del conjunto y multiplicado por 100. | De razón |
+| Independiente. Método de interpretación de los registros DMARC | Se identifica si la clasificación fue producida por un validador basado en el RFC 9989 o por la lectura limitada a la etiqueta `p`. | Nominal |
+| Dependiente. Porcentaje de concordancia con el resultado de la revisión manual | Por cada método y conjunto, se divide el número de coincidencias exactas entre el número de entradas y se multiplica por 100. | De razón |
 
-## Actividades y evidencia
+Se asignó una categoría esperada a cada entrada aplicando manualmente las reglas pertinentes del RFC 9989 antes de ejecutar los dos métodos. Las categorías fueron rechazo, cuarentena, ninguna acción solicitada, sin política directa utilizable e indeterminado. El validador aplica las reglas mediante código. La revisión manual fija las categorías con las que se comparan ambas salidas.
 
-1. Delimitar el corte con el directorio publicado por el Banco de Guatemala.
-2. Obtener y cotejar las respuestas TXT de dos resolutores públicos para cada dominio.
-3. Fijar el resultado esperado mediante revisión manual y ejecutar los dos métodos.
-4. Calcular la concordancia por conjunto, explicar las discrepancias y documentar la reproducción.
+## 6. Recolección y control de calidad
 
-Los datos y los resultados se encuentran en [resultados](../resultados/). El procedimiento y sus fuentes se detallan en [metodología](../metodologia/).
+1. Registrar las entidades del directorio y tomar el dominio principal del vínculo institucional de cada banco.
+2. Consultar el registro TXT de `_dmarc.<dominio>` en Google Public DNS y Cloudflare mediante DNS sobre HTTPS. Registrar el nombre consultado, el momento, el estado y los TXT devueltos.
+3. Concatenar los segmentos de cada TXT en orden y cotejar los estados y conjuntos de registros de ambos resolutores. Conservar como indeterminado el resultado ante una falla temporal o una respuesta incongruente.
+4. Identificar los registros candidatos, fijar el resultado de la revisión manual y documentar las decisiones junto con las entradas de prueba.
+
+El registro de ejecución del 4 de diciembre de 2026 documentó 30 respuestas, obtenidas entre las 22:41:08 y las 22:41:09, hora de Guatemala. El repositorio conserva una transcripción normalizada con los estados de ambos resolutores y las etiquetas utilizadas en el análisis. `rua` y `ruf` se conservan como indicadores de presencia. Los casos controlados incluyen sus TXT completos. [Google Public DNS, API JSON](https://developers.google.com/speed/public-dns/docs/doh/json) · [Cloudflare, API JSON](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/)
+
+## 7. Procesamiento y análisis
+
+La lectura de `p` busca un valor reconocido de la política en los TXT recuperados. El validador busca un único candidato cuya primera etiqueta sea `v=DMARC1`, interpreta la política y aplica el modo de prueba cuando corresponde. El script recibe las entradas históricas y sintéticas y las coteja con el CSV de revisión manual. [Especificación de la política, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.7) · [Descubrimiento de políticas, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.10)
+
+Para cada método se mide la igualdad con la categoría manual y se calcula la proporción de coincidencias. También se cuenta cuántas veces los dos métodos producen categorías distintas. Las diferencias se explican con la regla que corresponde a cada entrada. Por ejemplo, en C04 la etiqueta `t=y` reduce de rechazo a cuarentena el tratamiento solicitado. La lectura de `p` registra rechazo y el validador registra cuarentena, igual que la revisión manual.
+
+## 8. Etapas y productos
+
+| Etapa | Evidencia o producto |
+|---|---|
+| Delimitación | Lista de 15 dominios principales y pregunta de investigación. |
+| Recolección y control | Estados y TXT normalizados de dos resolutores. |
+| Revisión y comparación | Categorías manuales, 12 casos controlados y comparación por entrada. |
+| Verificación y difusión | Archivo de concordancia, decisiones, código y documentación en el repositorio público. |
+
+## 9. Resultados que debe reproducir la verificación
+
+| Conjunto | Lectura de `p` | Validador RFC 9989 | Diferencias |
+|---|---|---|---|
+| 15 dominios del corte bancario | 15/15 (100,0 %) | 15/15 (100,0 %) | 0 |
+| 12 casos controlados | 8/12 (66,7 %) | 12/12 (100,0 %) | 4 |
+
+Los archivos `concordancia.csv` y `decisiones.csv` documentan los recuentos y las categorías por entrada. Para regenerarlos y cotejarlos se requiere Git y Python 3.10 o posterior. Ejecute los tres comandos en el orden indicado.
+
+```sh
+git clone https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026.git
+cd unis-g1083-dmarc-banca-guatemala-2026
+python metodologia/reproducir.py --verificar
+```
+
+El cálculo usa los archivos archivados. Para guardar las tablas que vuelve a generar el programa, agregue `--salida salida` al comando de verificación. [Repositorio público del estudio](https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026)
+
+## 10. Alcance, limitaciones y disponibilidad
+
+Las decisiones se refieren a la política directa del nombre DNS consultado y al momento del corte. El descubrimiento de políticas heredadas y el tratamiento efectivo de mensajes corresponden a otras etapas del protocolo. Un solo revisor fijó las categorías esperadas y compartió con el validador la base normativa. La concordancia expresa consistencia en las entradas analizadas. Los registros DNS pueden variar en otro corte.
+
+Los archivos publicados proceden del DNS público o de los casos sintéticos del estudio. Las direcciones de reporte se representan con indicadores de presencia en el corte normalizado. El repositorio conserva los datos necesarios para repetir el cálculo, los resultados y el código.
+
+## Nota técnica sobre el uso de inteligencia artificial
+
+Utilicé OpenAI Codex como apoyo para organizar y maquetar esta versión del plan a partir del trabajo final y documentar la reproducción. La pregunta, los objetivos y el procedimiento se cotejaron con el manuscrito. La verificación se ejecutó con una copia del repositorio público.
+
+## Referencias
+
+- Banco de Guatemala. (s. f.). [Bancos nacionales](https://www.banguat.gob.gt/page/bancos-nacionales). Directorio consultado el 4 de diciembre de 2026.
+- Cloudflare. (s. f.). [Using JSON with DNS over HTTPS](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/).
+- Google. (s. f.). [JSON API for DNS over HTTPS](https://developers.google.com/speed/public-dns/docs/doh/json).
+- Herr, T., & Levine, J. (Eds.). (2026). [Domain-Based Message Authentication, Reporting, and Conformance (DMARC), RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html). IETF.
+- Hureau, O., Bayer, J., Duda, A., & Korczyński, M. (2024). [Spoofed Emails: An Analysis of the Issues Hindering a Larger Deployment of DMARC](https://korlabs.io/documents/2/pam2024-spoofed-emails.pdf). Passive and Active Measurement.
+- Länge, T., Ballreich, F. L., Hennig, A., Mayer, P., & Volkamer, M. (2026). [From Matrix to Metrics: Introducing and Applying a Configuration Matrix to Evaluate DMARC Policies](https://madweb.work/papers/2026/madweb26-paper31.pdf). MADWeb.
