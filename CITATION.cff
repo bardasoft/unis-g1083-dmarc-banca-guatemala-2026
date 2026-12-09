@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+message: "Si utiliza los datos o el código de este repositorio, cite el trabajo final."
+type: software
+title: "unis-g1083-dmarc-banca-guatemala-2026"
+authors:
+  - family-names: "Bardales Castañeda"
+    given-names: "Carlos Humberto"
+date-released: "2026-12-08"
+repository-code: "https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026"
+url: "https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026"
+preferred-citation:
+  type: report
+  authors:
+    - family-names: "Bardales Castañeda"
+      given-names: "Carlos Humberto"
+  title: >-
+    Interpretación de políticas DMARC en los bancos nacionales de Guatemala:
+    Comparación de dos métodos con datos públicos de diciembre de 2026
+  institution:
+    name: "Universidad del Istmo"
+  year: 2026
+  url: "https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026/blob/main/trabajo-final/Trabajo-final-G1083-DMARC.pdf"
