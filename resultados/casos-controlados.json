@@ -1,0 +1,111 @@
+{
+  "tipo_evidencia": "Entradas sintéticas de las tablas 4 y A2 del manuscrito",
+  "casos": [
+    {
+      "caso": "C01",
+      "condicion": "Rechazo declarado",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=reject"
+      ],
+      "seccion_rfc": "4.7"
+    },
+    {
+      "caso": "C02",
+      "condicion": "Cuarentena declarada",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=quarantine"
+      ],
+      "seccion_rfc": "4.7"
+    },
+    {
+      "caso": "C03",
+      "condicion": "Ninguna acción solicitada",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=none"
+      ],
+      "seccion_rfc": "4.7"
+    },
+    {
+      "caso": "C04",
+      "condicion": "Rechazo con modo de prueba",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=reject; t=y"
+      ],
+      "seccion_rfc": "4.7"
+    },
+    {
+      "caso": "C05",
+      "condicion": "Cuarentena con modo de prueba",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=quarantine; t=y"
+      ],
+      "seccion_rfc": "4.7"
+    },
+    {
+      "caso": "C06",
+      "condicion": "Política none con modo de prueba",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=none; t=y"
+      ],
+      "seccion_rfc": "4.7"
+    },
+    {
+      "caso": "C07",
+      "condicion": "Dos candidatos en la misma respuesta",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=reject",
+        "v=DMARC1; p=reject; adkim=s"
+      ],
+      "seccion_rfc": "4.10"
+    },
+    {
+      "caso": "C08",
+      "condicion": "Versión fuera de la primera posición",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "p=reject; v=DMARC1"
+      ],
+      "seccion_rfc": "4.7"
+    },
+    {
+      "caso": "C09",
+      "condicion": "Un candidato y un TXT ajeno",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=reject",
+        "adkim=r; aspf=r"
+      ],
+      "seccion_rfc": "4.10"
+    },
+    {
+      "caso": "C10",
+      "condicion": "Etiqueta histórica pct",
+      "estado": "NOERROR_TXT",
+      "txt": [
+        "v=DMARC1; p=reject; pct=0"
+      ],
+      "seccion_rfc": "9.3"
+    },
+    {
+      "caso": "C11",
+      "condicion": "Respuesta sin TXT para el nombre",
+      "estado": "NODATA",
+      "txt": [],
+      "seccion_rfc": "4.10.1"
+    },
+    {
+      "caso": "C12",
+      "condicion": "Fallo temporal del resolutor",
+      "estado": "RCODE_2",
+      "txt": [],
+      "seccion_rfc": "4.10.1"
+    }
+  ]
+}

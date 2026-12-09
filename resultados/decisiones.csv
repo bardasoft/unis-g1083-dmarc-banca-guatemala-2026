@@ -1,0 +1,28 @@
+conjunto,caso,dominio_o_condicion,estado_dns,resultado_revision_manual,lectura_p,validador,coincide_lectura_p,coincide_validador,regla_validador
+corte_bancario,D01,chn.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D02,bancoinmobiliario.com.gt,NXDOMAIN,sin política directa utilizable,sin política directa utilizable,sin política directa utilizable,1,1,respuesta sin TXT
+corte_bancario,D03,bantrab.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D04,bi.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D05,banrural.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D06,interbanco.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D07,vivibanco.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D08,ficohsa.com,NOERROR_TXT,cuarentena,cuarentena,cuarentena,1,1,p de un registro directo utilizable
+corte_bancario,D09,bancopromerica.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D10,bantigua.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D11,baccredomatic.com,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D12,bam.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D13,gtc.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+corte_bancario,D14,bancoazteca.com.gt,NOERROR_TXT,cuarentena,cuarentena,cuarentena,1,1,p de un registro directo utilizable
+corte_bancario,D15,inv.com.gt,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+casos_controlados,C01,Rechazo declarado,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+casos_controlados,C02,Cuarentena declarada,NOERROR_TXT,cuarentena,cuarentena,cuarentena,1,1,p de un registro directo utilizable
+casos_controlados,C03,Ninguna acción solicitada,NOERROR_TXT,ninguna acción solicitada,ninguna acción solicitada,ninguna acción solicitada,1,1,p de un registro directo utilizable
+casos_controlados,C04,Rechazo con modo de prueba,NOERROR_TXT,cuarentena,rechazo,cuarentena,0,1,modo de prueba t=y
+casos_controlados,C05,Cuarentena con modo de prueba,NOERROR_TXT,ninguna acción solicitada,cuarentena,ninguna acción solicitada,0,1,modo de prueba t=y
+casos_controlados,C06,Política none con modo de prueba,NOERROR_TXT,ninguna acción solicitada,ninguna acción solicitada,ninguna acción solicitada,1,1,p de un registro directo utilizable
+casos_controlados,C07,Dos candidatos en la misma respuesta,NOERROR_TXT,sin política directa utilizable,rechazo,sin política directa utilizable,0,1,varios candidatos
+casos_controlados,C08,Versión fuera de la primera posición,NOERROR_TXT,sin política directa utilizable,rechazo,sin política directa utilizable,0,1,versión ausente o fuera de posición
+casos_controlados,C09,Un candidato y un TXT ajeno,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+casos_controlados,C10,Etiqueta histórica pct,NOERROR_TXT,rechazo,rechazo,rechazo,1,1,p de un registro directo utilizable
+casos_controlados,C11,Respuesta sin TXT para el nombre,NODATA,sin política directa utilizable,sin política directa utilizable,sin política directa utilizable,1,1,respuesta sin TXT
+casos_controlados,C12,Fallo temporal del resolutor,RCODE_2,indeterminado,indeterminado,indeterminado,1,1,respuesta DNS indeterminada

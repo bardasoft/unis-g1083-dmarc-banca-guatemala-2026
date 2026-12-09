@@ -1,0 +1,225 @@
+{
+  "fecha_corte": "2026-12-04",
+  "zona_horaria": "America/Guatemala",
+  "inicio": "2026-12-04T22:41:08-06:00",
+  "fin": "2026-12-04T22:41:09-06:00",
+  "directorio_fuente": "https://www.banguat.gob.gt/page/bancos-nacionales",
+  "tipo_evidencia": "Transcripción normalizada del registro contemporáneo de ejecución, cotejada con la tabla A1",
+  "resolutores": [
+    "Google Public DNS",
+    "Cloudflare 1.1.1.1"
+  ],
+  "respuestas": 30,
+  "dominios": [
+    {
+      "caso": "D01",
+      "banco": "El Crédito Hipotecario Nacional de Guatemala",
+      "dominio": "chn.com.gt",
+      "consulta": "_dmarc.chn.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente; ruf=presente"
+      ]
+    },
+    {
+      "caso": "D02",
+      "banco": "Banco Inmobiliario, S. A.",
+      "dominio": "bancoinmobiliario.com.gt",
+      "consulta": "_dmarc.bancoinmobiliario.com.gt",
+      "estado": "NXDOMAIN",
+      "estados_resolutores": {
+        "Google Public DNS": "NXDOMAIN",
+        "Cloudflare 1.1.1.1": "NXDOMAIN"
+      },
+      "txt_normalizados": []
+    },
+    {
+      "caso": "D03",
+      "banco": "Banco de los Trabajadores",
+      "dominio": "bantrab.com.gt",
+      "consulta": "_dmarc.bantrab.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente; ruf=presente; adkim=r; aspf=r"
+      ]
+    },
+    {
+      "caso": "D04",
+      "banco": "Banco Industrial, S. A.",
+      "dominio": "bi.com.gt",
+      "consulta": "_dmarc.bi.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente; ruf=presente"
+      ]
+    },
+    {
+      "caso": "D05",
+      "banco": "Banco de Desarrollo Rural",
+      "dominio": "banrural.com.gt",
+      "consulta": "_dmarc.banrural.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; sp=reject; rua=presente"
+      ]
+    },
+    {
+      "caso": "D06",
+      "banco": "Banco Internacional, S. A.",
+      "dominio": "interbanco.com.gt",
+      "consulta": "_dmarc.interbanco.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "adkim=r; aspf=r",
+        "ruf=presente",
+        "v=DMARC1; p=reject; pct=100; rua=presente"
+      ]
+    },
+    {
+      "caso": "D07",
+      "banco": "Vivibanco, S. A.",
+      "dominio": "vivibanco.com.gt",
+      "consulta": "_dmarc.vivibanco.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente; ruf=presente"
+      ]
+    },
+    {
+      "caso": "D08",
+      "banco": "Banco Ficohsa Guatemala, S. A.",
+      "dominio": "ficohsa.com",
+      "consulta": "_dmarc.ficohsa.com",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=quarantine; pct=100; rua=presente; adkim=r; aspf=r"
+      ]
+    },
+    {
+      "caso": "D09",
+      "banco": "Banco Promerica, S. A.",
+      "dominio": "bancopromerica.com.gt",
+      "consulta": "_dmarc.bancopromerica.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente; ruf=presente; adkim=r; aspf=r"
+      ]
+    },
+    {
+      "caso": "D10",
+      "banco": "Banco de Antigua, S. A.",
+      "dominio": "bantigua.com.gt",
+      "consulta": "_dmarc.bantigua.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente"
+      ]
+    },
+    {
+      "caso": "D11",
+      "banco": "Banco de América Central, S. A.",
+      "dominio": "baccredomatic.com",
+      "consulta": "_dmarc.baccredomatic.com",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente; ruf=presente; adkim=r; aspf=r"
+      ]
+    },
+    {
+      "caso": "D12",
+      "banco": "Banco Agromercantil de Guatemala, S. A.",
+      "dominio": "bam.com.gt",
+      "consulta": "_dmarc.bam.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; pct=100; rua=presente; ruf=presente; adkim=r; aspf=r"
+      ]
+    },
+    {
+      "caso": "D13",
+      "banco": "Banco G&T Continental, S. A.",
+      "dominio": "gtc.com.gt",
+      "consulta": "_dmarc.gtc.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; pct=100; adkim=r; aspf=r; rua=presente"
+      ]
+    },
+    {
+      "caso": "D14",
+      "banco": "Banco Azteca de Guatemala, S. A.",
+      "dominio": "bancoazteca.com.gt",
+      "consulta": "_dmarc.bancoazteca.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=quarantine; rua=presente; ruf=presente"
+      ]
+    },
+    {
+      "caso": "D15",
+      "banco": "Banco INV, S. A.",
+      "dominio": "inv.com.gt",
+      "consulta": "_dmarc.inv.com.gt",
+      "estado": "NOERROR_TXT",
+      "estados_resolutores": {
+        "Google Public DNS": "NOERROR_TXT",
+        "Cloudflare 1.1.1.1": "NOERROR_TXT"
+      },
+      "txt_normalizados": [
+        "v=DMARC1; p=reject; rua=presente"
+      ]
+    }
+  ]
+}

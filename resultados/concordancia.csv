@@ -1,0 +1,3 @@
+conjunto,total,coincidencias_lectura_p,porcentaje_lectura_p,coincidencias_validador,porcentaje_validador,desacuerdos_entre_metodos
+corte_bancario,15,15,100.0,15,100.0,0
+casos_controlados,12,8,66.7,12,100.0,4
