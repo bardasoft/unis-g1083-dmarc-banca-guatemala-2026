@@ -43,12 +43,21 @@ La unidad de análisis del corte bancario fue el dominio principal. Los 12 casos
 
 ## 5. Operacionalización de las variables
 
-| Variable | Cómo se mide | Escala |
-|---|---|---|
-| Independiente. Método de interpretación de los registros DMARC | Se identifica si la clasificación fue producida por un validador basado en el RFC 9989 o por la lectura limitada a la etiqueta `p`. | Nominal |
-| Dependiente. Porcentaje de concordancia con el resultado de la revisión manual | Por cada método y conjunto, se divide el número de coincidencias exactas entre el número de entradas y se multiplica por 100. | De razón |
+**Tabla 1**
 
-Se asignó una categoría esperada a cada entrada aplicando manualmente las reglas pertinentes del RFC 9989 antes de ejecutar los dos métodos. Las categorías fueron rechazo, cuarentena, ninguna acción solicitada, sin política directa utilizable e indeterminado. El validador aplica las reglas mediante código. La revisión manual fija las categorías con las que se comparan ambas salidas.
+*Variables y definiciones operacionales*
+
+<table>
+  <tr><th><p><strong>Variable</strong></p></th><th><p><strong>Medición y procedimiento</strong></p></th><th><p><strong>Escala</strong></p></th></tr>
+  <tr><td><p><strong>Independiente</strong></p><p>Método de interpretación de los registros DMARC</p></td><td><p>Se registra qué método produjo cada resultado. El validador aplica por código las reglas pertinentes del RFC 9989 y la lectura limitada se basa en la etiqueta p. Ambos reciben la misma entrada.</p></td><td><p>Nominal</p></td></tr>
+  <tr><td><p><strong>Dependiente</strong></p><p>Porcentaje de concordancia con el resultado de la revisión manual</p></td><td><p><strong>Medición. </strong>Para cada método, se divide el número de coincidencias exactas con el resultado manual entre el total de entradas del conjunto y se multiplica por 100. El denominador es 15 en el corte bancario y 12 en los casos controlados.</p><p><strong>Revisión manual. </strong>Antes de ejecutar los métodos, el investigador aplicó manualmente las reglas del RFC 9989 a cada entrada para determinar si había un registro utilizable e interpretar la política y el modo de prueba, cuando correspondía. En el corte bancario, se revisaron las respuestas de Google Public DNS y Cloudflare.</p><p><strong>Función de la referencia. </strong>La categoría fijada de antemano permite comprobar si el código reproduce la interpretación manual de las mismas reglas y medir la concordancia de la lectura de p. Las categorías esperadas se registraron en las Tablas A1 y 4.</p></td><td><p>De razón</p></td></tr>
+  <tr><td colspan="3"><p><strong>Dominio observado D06 (Tabla A1). </strong>De los tres TXT recuperados para interbanco.com.gt, uno comenzaba con v=DMARC1. Con p=reject y el modo de prueba inactivo (t ausente), la revisión manual asignó rechazo. El validador y la lectura de p también devolvieron rechazo. Para cada método, D06 sumó una coincidencia al numerador y se contó una vez entre los 15 dominios del denominador.</p></td></tr>
+  <tr><td colspan="3"><p><strong>Caso controlado C04 (Tablas 4 y A2). </strong>El registro de prueba contenía p=reject y t=y. Al aplicar la regla del modo de prueba, la revisión manual asignó cuarentena. El validador devolvió cuarentena y la lectura de p devolvió rechazo. De los 12 casos controlados, C04 aportó una coincidencia al validador y cero a la lectura de p.</p></td></tr>
+</table>
+
+Nota. RFC 9989, secciones 4.7, 4.8, 4.10 y 9 (Herr & Levine, 2026).
+
+Las tablas 4, A1 y A2 citadas en la matriz se pueden consultar en el [trabajo final publicado](https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026/blob/main/trabajo-final/Trabajo-final-G1083-DMARC.pdf). Las categorías fueron rechazo, cuarentena, ninguna acción solicitada, sin política directa utilizable e indeterminado.
 
 ## 6. Recolección y control de calidad
 
