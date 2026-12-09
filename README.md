@@ -12,7 +12,7 @@ Comparación de dos métodos con datos públicos de diciembre de 2026.
 ## Descargas
 
 - [Descargar el trabajo final actualizado (PDF)](trabajo-final/Trabajo-final-G1083-DMARC.pdf?raw=true)
-- [Descargar el plan de investigación (PDF)](plan-de-investigacion/Plan-de-investigacion-G1083-DMARC.pdf?raw=true)
+- [Descargar el plan de investigación actualizado (PDF)](plan-de-investigacion/Plan-de-investigacion-G1083-DMARC.pdf?raw=true)
 
 ## Cómo citar en APA 7
 
@@ -40,7 +40,7 @@ Los 12 casos controlados son entradas sintéticas que permiten observar el efect
 
 ## Objetivos
 
-Comparar el porcentaje de concordancia de cada método con el resultado de la revisión manual en el corte bancario. Para ello se caracterizaron los registros y los estados DNS, se fijó la categoría esperada de cada entrada, se midió la concordancia y se explicaron las discrepancias. [Plan de investigación en Markdown](plan-de-investigacion/PLAN.md)
+Comparar el porcentaje de concordancia de cada método con el resultado de la revisión manual en el corte bancario. Para ello se caracterizaron los registros y los estados DNS, se fijó la categoría esperada de cada entrada, se midió la concordancia y se explicaron las discrepancias. [Plan de investigación actualizado en Markdown](plan-de-investigacion/PLAN.md)
 
 ## Resultados
 

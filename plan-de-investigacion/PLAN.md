@@ -6,7 +6,11 @@ Comparación de dos métodos con datos públicos de diciembre de 2026
 
 Universidad del Istmo (UNIS) · Maestría en Ciberseguridad · Seminario de Investigación 1 (G1083) · Unidad 4
 
-Fecha de entrega del manuscrito — 14 de diciembre de 2026. Corte del estudio — 4 de diciembre de 2026.
+**Fecha de entrega** — 14 de diciembre de 2026
+
+**Corte del estudio** — 4 de diciembre de 2026
+
+El diseño metodológico de la Unidad 3 sirvió de antecedente. Este plan documenta el diseño aplicado en la Unidad 4, con un solo corte y una comparación entre dos métodos de interpretación de la política DMARC.
 
 ## 1. Planteamiento y justificación
 
@@ -95,7 +99,7 @@ Los archivos publicados proceden del DNS público o de los casos sintéticos del
 
 ## Nota técnica sobre el uso de inteligencia artificial
 
-Utilicé OpenAI Codex como apoyo para organizar y maquetar esta versión del plan a partir del trabajo final y documentar la reproducción. La pregunta, los objetivos y el procedimiento se cotejaron con el manuscrito. La verificación se ejecutó con una copia del repositorio público.
+Utilicé OpenAI Codex como apoyo para actualizar el plan, cotejarlo con el trabajo final y documentar la reproducción. La pregunta, los objetivos y el procedimiento se cotejaron con el manuscrito. La verificación se ejecutó con una copia del repositorio público.
 
 ## Referencias
 
