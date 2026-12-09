@@ -9,6 +9,11 @@ Comparación de dos métodos con datos públicos de diciembre de 2026.
 - **Fecha de entrega del manuscrito** — 14 de diciembre de 2026
 - **Corte de observación** — 4 de diciembre de 2026, hora de Guatemala
 
+## Descargas
+
+- [Descargar el trabajo final actualizado (PDF)](trabajo-final/Trabajo-final-G1083-DMARC.pdf?raw=true)
+- [Descargar el plan de investigación (PDF)](plan-de-investigacion/Plan-de-investigacion-G1083-DMARC.pdf?raw=true)
+
 ## En qué consiste el estudio
 
 El estudio compara un validador de políticas DMARC basado en el RFC 9989 y un método que lee únicamente la etiqueta `p`. Los dos métodos procesaron las mismas entradas. Para cada dominio, sus resultados se compararon con una categoría fijada mediante revisión manual antes de ejecutar el código. La unidad de análisis fue un dominio principal por cada uno de los 15 bancos nacionales del directorio oficial. Las 30 consultas se distribuyeron entre Google Public DNS y Cloudflare.
@@ -17,7 +22,7 @@ Los 12 casos controlados son entradas sintéticas que permiten observar el efect
 
 ## Objetivos
 
-Comparar el porcentaje de concordancia de cada método con el resultado de la revisión manual en el corte bancario. Para ello se caracterizaron los registros y los estados DNS, se fijó la categoría esperada de cada entrada, se midió la concordancia y se explicaron las discrepancias. [Plan de investigación completo en PDF](plan-de-investigacion/Plan-de-investigacion-G1083-DMARC.pdf) · [Versión en Markdown](plan-de-investigacion/PLAN.md)
+Comparar el porcentaje de concordancia de cada método con el resultado de la revisión manual en el corte bancario. Para ello se caracterizaron los registros y los estados DNS, se fijó la categoría esperada de cada entrada, se midió la concordancia y se explicaron las discrepancias. [Plan de investigación en Markdown](plan-de-investigacion/PLAN.md)
 
 ## Resultados
 
@@ -35,6 +40,7 @@ En el corte bancario, la revisión manual registró 12 clasificaciones de rechaz
 | [`resultados/`](resultados/) | Evidencia normalizada del corte, casos controlados, resultado de la revisión manual y resultados en CSV. |
 | [`metodologia/`](metodologia/) | Procedimiento de recolección y clasificación, fuentes y script de reproducción. |
 | [`plan-de-investigacion/`](plan-de-investigacion/) | Planteamiento, pregunta, objetivos, variables y diseño del trabajo. |
+| [`trabajo-final/`](trabajo-final/) | Trabajo final actualizado en PDF. |
 
 ## Reproducción de los resultados
 
