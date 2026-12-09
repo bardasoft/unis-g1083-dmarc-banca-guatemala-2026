@@ -14,6 +14,24 @@ Comparación de dos métodos con datos públicos de diciembre de 2026.
 - [Descargar el trabajo final actualizado (PDF)](trabajo-final/Trabajo-final-G1083-DMARC.pdf?raw=true)
 - [Descargar el plan de investigación (PDF)](plan-de-investigacion/Plan-de-investigacion-G1083-DMARC.pdf?raw=true)
 
+## Cómo citar en APA 7
+
+El autor del trabajo final y del repositorio es **Carlos Humberto Bardales Castañeda**.
+
+### Trabajo final
+
+Bardales Castañeda, C. H. (2026a). *Interpretación de políticas DMARC en los bancos nacionales de Guatemala: Comparación de dos métodos con datos públicos de diciembre de 2026* [Trabajo final de curso, Universidad del Istmo]. GitHub. <https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026/blob/main/trabajo-final/Trabajo-final-G1083-DMARC.pdf>
+
+**Cita en el texto** (Bardales Castañeda, 2026a)
+
+### Repositorio de datos y código
+
+Bardales Castañeda, C. H. (2026b). *unis-g1083-dmarc-banca-guatemala-2026* [Repositorio de datos y código]. GitHub. <https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026>
+
+**Cita en el texto** (Bardales Castañeda, 2026b)
+
+Use las letras **a** y **b** cuando incluya ambas obras en la misma lista de referencias. Si incluye solo una, use **2026**. [APA Style, obras del mismo autor y año](https://apastyle.apa.org/style-grammar-guidelines/citations/basic-principles/same-year-author)
+
 ## En qué consiste el estudio
 
 El estudio compara un validador de políticas DMARC basado en el RFC 9989 y un método que lee únicamente la etiqueta `p`. Los dos métodos procesaron las mismas entradas. Para cada dominio, sus resultados se compararon con una categoría fijada mediante revisión manual antes de ejecutar el código. La unidad de análisis fue un dominio principal por cada uno de los 15 bancos nacionales del directorio oficial. Las 30 consultas se distribuyeron entre Google Public DNS y Cloudflare.
