@@ -61,18 +61,20 @@ Las tablas 4, A1 y A2 citadas en la matriz se pueden consultar en el [trabajo fi
 
 ## 6. Recolección y control de calidad
 
-1. Registrar las entidades del directorio y tomar el dominio principal del vínculo institucional de cada banco.
+1. Registrar las entidades del directorio y tomar el dominio principal del vínculo institucional de cada banco, retirando el prefijo `www.` cuando aparezca.
 2. Consultar el registro TXT de `_dmarc.<dominio>` en Google Public DNS y Cloudflare mediante DNS sobre HTTPS. Registrar el nombre consultado, el momento, el estado y los TXT devueltos.
-3. Concatenar los segmentos de cada TXT en orden y cotejar los estados y conjuntos de registros de ambos resolutores. Conservar como indeterminado el resultado ante una falla temporal o una respuesta incongruente.
+3. Concatenar los segmentos de cada TXT en orden y cotejar los estados y conjuntos de registros de ambos resolutores. Distinguir NXDOMAIN, NODATA y fallo temporal. Clasificar como indeterminado un fallo temporal o una respuesta incongruente.
 4. Identificar los registros candidatos, fijar el resultado de la revisión manual y documentar las decisiones junto con las entradas de prueba.
 
 El registro de ejecución del 4 de diciembre de 2026 documentó 30 respuestas, obtenidas entre las 22:41:08 y las 22:41:09, hora de Guatemala. El repositorio conserva una transcripción normalizada con los estados de ambos resolutores y las etiquetas utilizadas en el análisis. `rua` y `ruf` se conservan como indicadores de presencia. Los casos controlados incluyen sus TXT completos. [Google Public DNS, API JSON](https://developers.google.com/speed/public-dns/docs/doh/json) · [Cloudflare, API JSON](https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/dns-json/)
 
 ## 7. Procesamiento y análisis
 
-La lectura de `p` busca un valor reconocido de la política en los TXT recuperados. El validador busca un único candidato cuya primera etiqueta sea `v=DMARC1`, interpreta la política y aplica el modo de prueba cuando corresponde. El script recibe las entradas históricas y sintéticas y las coteja con el CSV de revisión manual. [Especificación de la política, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.7) · [Descubrimiento de políticas, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.10)
+La lectura de `p` busca valores reconocidos (`none`, `quarantine` o `reject`) en todos los TXT recuperados. Si encuentra un solo valor distinto, lo clasifica. Un conjunto de valores incompatibles da indeterminado. Ante una respuesta concluyente sin valor reconocido, devuelve sin política directa utilizable. El validador exige un único candidato cuya primera etiqueta sea `v=DMARC1`. Con `t=y`, interpreta `reject` como cuarentena y `quarantine` como ninguna acción solicitada. El valor `none` se conserva. Ambos métodos devuelven indeterminado ante una respuesta DNS temporal o incompatible. [Especificación de la política, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.7) · [Descubrimiento de políticas, RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html#section-4.10)
 
-Para cada método se mide la igualdad con la categoría manual y se calcula la proporción de coincidencias. También se cuenta cuántas veces los dos métodos producen categorías distintas. Las diferencias se explican con la regla que corresponde a cada entrada. Por ejemplo, en C04 la etiqueta `t=y` reduce de rechazo a cuarentena el tratamiento solicitado. La lectura de `p` registra rechazo y el validador registra cuarentena, igual que la revisión manual.
+El validador devuelve indeterminado si se repite una etiqueta decisiva (`v`, `p`, `t`, `sp` o `np`). Si `p` está ausente o es inválida, o si `sp` o `np` son inválidas, devuelve `none` cuando `rua` contiene un URI de reporte `mailto` válido. En otro caso, la política directa se clasifica como no utilizable. La etiqueta histórica `pct` se conserva como dato descriptivo.
+
+Para cada método, se dividen las coincidencias exactas con el resultado de la revisión manual entre 15 dominios o 12 casos, según el conjunto, y se multiplica por 100. Los desacuerdos se cuentan comparando entre sí las salidas de los dos métodos. Las diferencias se explican con la regla que corresponde a cada entrada. Por ejemplo, en C04 la etiqueta `t=y` reduce de rechazo a cuarentena el tratamiento solicitado. La lectura de `p` registra rechazo y el validador registra cuarentena, igual que la revisión manual.
 
 ## 8. Etapas y productos
 
@@ -90,7 +92,7 @@ Para cada método se mide la igualdad con la categoría manual y se calcula la p
 | 15 dominios del corte bancario | 15/15 (100,0 %) | 15/15 (100,0 %) | 0 |
 | 12 casos controlados | 8/12 (66,7 %) | 12/12 (100,0 %) | 4 |
 
-Los archivos `concordancia.csv` y `decisiones.csv` documentan los recuentos y las categorías por entrada. Para regenerarlos y cotejarlos se requiere Git y Python 3.10 o posterior. Ejecute los tres comandos en el orden indicado.
+Con Git y Python 3.10 o posterior, ejecute estos comandos desde una terminal para verificar las cifras de concordancia.
 
 ```sh
 git clone https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026.git
@@ -98,7 +100,7 @@ cd unis-g1083-dmarc-banca-guatemala-2026
 python metodologia/reproducir.py --verificar
 ```
 
-El cálculo usa los archivos archivados. Para guardar las tablas que vuelve a generar el programa, agregue `--salida salida` al comando de verificación. [Repositorio público del estudio](https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026)
+El script trabaja sin conexión. En la carpeta `resultados` lee `corte-dns-2026-12-04.json`, `casos-controlados.json` y `referencia-manual.csv`. La opción `--verificar` coteja `concordancia.csv` y `decisiones.csv` con los CSV publicados. Para guardar copias de los CSV calculados, añada `--salida salida` al último comando. [Repositorio público del estudio](https://github.com/bardasoft/unis-g1083-dmarc-banca-guatemala-2026)
 
 ## 10. Alcance, limitaciones y disponibilidad
 
